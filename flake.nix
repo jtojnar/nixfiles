@@ -154,21 +154,15 @@
             update
           ];
 
-          env = {
-            # Enable flakes even though they are optional
-            NIX_CONF_DIR =
-              let
-                current = pkgss.${platform}.lib.optionalString (builtins.pathExists /etc/nix/nix.conf) (
-                  builtins.readFile /etc/nix/nix.conf
-                );
-
-                nixConf = pkgss.${platform}.writeTextDir "opt/nix.conf" ''
-                  ${current}
-                  experimental-features = nix-command flakes
-                '';
-              in
-              "${nixConf}/opt";
-          };
+          shellHook =
+            let
+              nixConf = pkgss.${platform}.writeTextDir "nix/nix.conf" ''
+                extra-experimental-features = nix-command flakes
+              '';
+            in
+            ''
+              addToSearchPath XDG_CONFIG_DIRS "${nixConf}"
+            '';
         };
       });
     };
