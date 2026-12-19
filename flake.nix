@@ -144,7 +144,7 @@
 
       # Development shell containing our maintenance utils
       devShells = forAllPlatforms (platform: {
-        default = pkgss.${platform}.mkShell {
+        default = pkgss.${platform}.mkShellNoCC {
           nativeBuildInputs = with pkgss.${platform}; [
             agenix.packages.${platform}.default
             deploy
